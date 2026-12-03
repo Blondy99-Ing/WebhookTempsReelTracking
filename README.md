@@ -15,6 +15,7 @@ Les positions GPS et les alertes sont enregistrées dans une base de données op
 | **Backoffice interne** | Supervision et statistiques globales | [ProxymTrackingWeb](https://github.com/Blondy99-Ing/ProxymTrackingWeb) |
 | **Portail partenaires** | Flottes, alertes et activités des partenaires | [PartenaireTrackingWeb](https://github.com/Blondy99-Ing/PartenaireTrackingWeb) |
 | **Service de synchronisation** (ce dépôt) | Détection et acheminement des événements GPS | [WebhookTempsReelTracking](https://github.com/Blondy99-Ing/WebhookTempsReelTracking) |
+| **Service de recouvrement** | API financière : contrats, échéances, paiements, pénalités et statistiques | [recouvrement](https://github.com/Proxymobility01/recouvrement) |
 
 ```text
                Base GPS (MySQL)
@@ -30,6 +31,12 @@ Les positions GPS et les alertes sont enregistrées dans une base de données op
                  |         |
                  +---- Redis + SSE ----> dashboards
 ```
+
+### Service financier distinct
+
+L'API [recouvrement](https://github.com/Proxymobility01/recouvrement) repose sur Django REST Framework, PostgreSQL, Redis et Keycloak. Elle échange avec le **portail partenaire Laravel** pour les contrats, les échéances et les paiements. **Elle n'est pas un troisième flux de ce bridge Node.js** : ce dépôt reste dédié aux positions GPS, alertes et demandes de rafraîchissement du backoffice et du portail.
+
+L'intégration financière et le service GPS peuvent correspondre à des étapes différentes de l'évolution du produit.
 
 ## Deux circuits distincts
 
