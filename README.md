@@ -38,6 +38,14 @@ L'API [recouvrement](https://github.com/Proxymobility01/recouvrement) repose sur
 
 L'intégration financière et le service GPS peuvent correspondre à des étapes différentes de l'évolution du produit.
 
+### Relation avec les coupures automatiques pour impayés
+
+L'ancienne FLEETRA comprend également, dans le **portail partenaire Laravel**, des traitements de coupure moteur fondés sur les impayés de leasing, après consultation du service Django Recouvrement. Les services `LeaseCutoff*` et `LeaseApiClientService` appartiennent à [PartenaireTrackingWeb](https://github.com/Blondy99-Ing/PartenaireTrackingWeb).
+
+**Frontière de responsabilité :** ce dépôt Node.js assure la synchronisation des **positions GPS et alertes** avec les tableaux de bord. Il ne constitue **ni le calculateur financier des impayés, ni le planificateur de coupures**, et sa présence dans le même écosystème ne démontre pas une communication directe avec le service Django.
+
+Patrick Blondy BIKA SAM a assuré l'intégration du service de recouvrement à FLEETRA V1 et participé à la conception de ce service, sans en avoir développé le code Django.
+
 ## Deux circuits distincts
 
 ### 1. Portail partenaires — `src/`
