@@ -15,7 +15,7 @@ Les positions GPS et les alertes sont enregistrées dans une base de données op
 | **Backoffice interne** | Supervision et statistiques globales | [ProxymTrackingWeb](https://github.com/Blondy99-Ing/ProxymTrackingWeb) |
 | **Portail partenaires** | Flottes, alertes et activités des partenaires | [PartenaireTrackingWeb](https://github.com/Blondy99-Ing/PartenaireTrackingWeb) |
 | **Service de synchronisation** (ce dépôt) | Détection et acheminement des événements GPS | [WebhookTempsReelTracking](https://github.com/Blondy99-Ing/WebhookTempsReelTracking) |
-| **Service de recouvrement** | API financière : contrats, échéances, paiements, pénalités et statistiques | [recouvrement](https://github.com/Proxymobility01/recouvrement) |
+| **Service de recouvrement** (développé par une autre équipe) | API financière : contrats, échéances, paiements, pénalités et statistiques ; intégrée au portail partenaire | [recouvrement](https://github.com/Proxymobility01/recouvrement) |
 
 ```text
                Base GPS (MySQL)
@@ -100,6 +100,8 @@ Ce composant n'est pas un serveur WebSocket GPS : il détecte des changements à
 J'ai assuré la responsabilité du développement de l'ensemble de l'ancienne plateforme FLEETRA, couvrant les trois composants complémentaires : **backoffice interne (ProxymTrackingWeb)**, **portail partenaires (PartenaireTrackingWeb)** et **service Node.js de synchronisation GPS et alertes (WebhookTempsReelTracking)**.
 
 Cette responsabilité porte sur la réalisation technique globale et la cohérence des composants. Elle ne signifie pas nécessairement que chaque ligne de code a été écrite personnellement et n'affecte pas les droits de propriété intellectuelle du produit.
+
+**Concernant le service de recouvrement (Django) :** j'ai **participé à sa conception** et **assuré son intégration avec l'ancienne plateforme FLEETRA**, principalement via le portail partenaire et ses échanges API. **Je n'ai pas développé le service de recouvrement lui-même.** Celui-ci est un composant distinct, réalisé par d'autres développeurs. Ma responsabilité du développement global de FLEETRA V1 mentionnée ci-dessus concerne les trois composants FLEETRA (backoffice, portail partenaire et synchronisation GPS), **pas** le code source du service de recouvrement.
 
 Produit professionnel : vérifier les autorisations de publication et préserver les secrets et informations de déploiement.
 
