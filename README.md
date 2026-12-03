@@ -86,6 +86,14 @@ Les scripts de lancement sont documentés dans [package.json](package.json) : `s
 
 Ce composant n'est pas un serveur WebSocket GPS : il détecte des changements à intervalle rapproché dans la base, puis envoie des événements HTTP. Il a été conçu pour être intégré aux deux applications Laravel, pas pour fonctionner comme une application autonome complète.
 
-Produit professionnel réalisé dans un contexte d'équipe. Les fonctionnalités observées dans le dépôt ne suffisent pas à identifier la contribution individuelle de chaque développeur.
+## Responsabilité du développement
+
+**Responsable du développement de FLEETRA V1 : Patrick Blondy BIKA SAM.**
+
+J'ai assuré la responsabilité du développement de l'ensemble de l'ancienne plateforme FLEETRA, couvrant les trois composants complémentaires : **backoffice interne (ProxymTrackingWeb)**, **portail partenaires (PartenaireTrackingWeb)** et **service Node.js de synchronisation GPS et alertes (WebhookTempsReelTracking)**.
+
+Cette responsabilité porte sur la réalisation technique globale et la cohérence des composants. Elle ne signifie pas nécessairement que chaque ligne de code a été écrite personnellement et n'affecte pas les droits de propriété intellectuelle du produit.
+
+Produit professionnel : vérifier les autorisations de publication et préserver les secrets et informations de déploiement.
 
 **Il s'agit de la génération FLEETRA V1, distincte de la nouvelle plateforme.**
