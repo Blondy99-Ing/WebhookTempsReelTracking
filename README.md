@@ -1,0 +1,91 @@
+# FLEETRA V1 — Service de synchronisation GPS et alertes
+
+> **Composant Node.js de l'ancienne plateforme FLEETRA.** Ce service relie les données opérationnelles GPS aux dashboards Laravel du backoffice interne et du portail partenaires.
+
+## Pourquoi ce service existe
+
+Les positions GPS et les alertes sont enregistrées dans une base de données opérationnelle. Les deux interfaces métier doivent refléter les évolutions sans recalculer et recharger intégralement leurs dashboards à chaque consultation.
+
+**WebhookTempsReelTracking** est un service de **synchronisation quasi temps réel par polling incrémental** : il détecte les nouveaux enregistrements et déclenche les mises à jour appropriées dans les applications Laravel.
+
+## Architecture de FLEETRA V1
+
+| Composant | Rôle | Dépôt |
+| --- | --- | --- |
+| **Backoffice interne** | Supervision et statistiques globales | [ProxymTrackingWeb](https://github.com/Blondy99-Ing/ProxymTrackingWeb) |
+| **Portail partenaires** | Flottes, alertes et activités des partenaires | [PartenaireTrackingWeb](https://github.com/Blondy99-Ing/PartenaireTrackingWeb) |
+| **Service de synchronisation** (ce dépôt) | Détection et acheminement des événements GPS | [WebhookTempsReelTracking](https://github.com/Blondy99-Ing/WebhookTempsReelTracking) |
+
+```text
+               Base GPS (MySQL)
+                  /       \
+                 v         v
+       Bridge partenaires  Bridge interne
+                 |         |
+    lots locations/alerts  notifications refresh
+                 |         |
+                 v         v
+    PartenaireTrackingWeb  ProxymTrackingWeb
+          Laravel             Laravel
+                 |         |
+                 +---- Redis + SSE ----> dashboards
+```
+
+## Deux circuits distincts
+
+### 1. Portail partenaires — `src/`
+
+Le processus principal lit les nouvelles lignes des tables `locations` et `alerts` selon leurs identifiants croissants. Il les transforme en événements envoyés par lots vers le webhook Laravel du portail partenaire :
+
+- `location.batch` — lot de positions ;
+- `alert.batch` — lot d'alertes.
+
+Le contrôleur Laravel affecte ensuite les mises à jour aux partenaires concernés et actualise leur cache de dashboard.
+
+### 2. Backoffice interne — `src/DashboardInterne/`
+
+Ce processus observe les changements globaux et demande au backoffice interne de rafraîchir les informations de flotte, les statistiques et les alertes. Pour une nouvelle alerte, il peut émettre une notification `alert_new` distincte, que Laravel utilise pour informer le dashboard.
+
+## Mécanismes techniques observés
+
+- **Polling incrémental** basé sur le dernier identifiant traité.
+- **Traitement par lots** avec limite configurable.
+- **Curseurs persistés** dans un fichier d'état pour reprendre le suivi.
+- **Avancement conditionnel des curseurs** après réussite de la transmission ou du rafraîchissement attendu.
+- **Nouvelle tentative / backoff** en cas d'erreur HTTP.
+- **Verrou de processus** pour éviter plusieurs instances concurrentes d'un même traitement.
+- **Journalisation structurée** avec Pino.
+
+La gestion des erreurs améliore la résilience, mais ne remplace pas à elle seule des garanties d'idempotence, une supervision opérationnelle et des tests de bout en bout.
+
+## Stack et structure
+
+- **Runtime :** Node.js (CommonJS).
+- **Base de données :** MySQL via `mysql2`.
+- **HTTP :** Axios.
+- **Logs :** Pino / Pino Pretty.
+- **Configuration :** variables d'environnement via `dotenv`.
+
+| Emplacement | Responsabilité |
+| --- | --- |
+| [src/index.js](src/index.js) | Démarrage du circuit partenaires |
+| [src/poller.js](src/poller.js) | Lecture et transmission des lots de positions / alertes |
+| [src/webhook.js](src/webhook.js) | Client HTTP avec gestion des tentatives |
+| [src/cursor.js](src/cursor.js) | Alignement des curseurs |
+| [src/state.js](src/state.js) | Persistance des états |
+| [src/DashboardInterne/](src/DashboardInterne/) | Circuit de rafraîchissement du backoffice |
+| [package.json](package.json) | Commandes disponibles et dépendances |
+
+## Exécution en environnement autorisé
+
+Les scripts de lancement sont documentés dans [package.json](package.json) : `start:partner`, `start:interne` et `start:all`.
+
+**Ne pas lancer ce service sur des données ou des endpoints de production sans autorisation.** Il nécessite des paramètres de connexion à la base GPS et aux webhooks Laravel. Aucune valeur de secret, URL interne ou donnée client n'est fournie ici.
+
+## Limites et présentation du projet
+
+Ce composant n'est pas un serveur WebSocket GPS : il détecte des changements à intervalle rapproché dans la base, puis envoie des événements HTTP. Il a été conçu pour être intégré aux deux applications Laravel, pas pour fonctionner comme une application autonome complète.
+
+Produit professionnel réalisé dans un contexte d'équipe. Les fonctionnalités observées dans le dépôt ne suffisent pas à identifier la contribution individuelle de chaque développeur.
+
+**Il s'agit de la génération FLEETRA V1, distincte de la nouvelle plateforme.**
