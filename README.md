@@ -8,6 +8,10 @@ Les positions GPS et les alertes sont enregistrées dans une base de données op
 
 **WebhookTempsReelTracking** est un service de **synchronisation quasi temps réel par polling incrémental** : il détecte les nouveaux enregistrements et déclenche les mises à jour appropriées dans les applications Laravel.
 
+### Périmètre fonctionnel dans l'écosystème
+
+FLEETRA V1 associe également les échéances de leasing aux **règles de coupure moteur en cas d'impayé**. Cette logique est documentée dans [PartenaireTrackingWeb](https://github.com/Blondy99-Ing/PartenaireTrackingWeb) et **ne doit pas être attribuée au bridge Node.js** décrit ici : sa responsabilité reste la propagation des positions et alertes GPS.
+
 ## Architecture de FLEETRA V1
 
 | Composant | Rôle | Dépôt |
